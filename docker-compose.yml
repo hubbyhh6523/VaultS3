@@ -1,0 +1,23 @@
+services:
+  vaults3:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      VAULTS3_PORT: "3000"
+      VAULTS3_DATA_DIR: /data
+      VAULTS3_METADATA_DIR: /metadata
+      # VAULTS3_ACCESS_KEY / VAULTS3_SECRET_KEY stay in Cloady env, not in repo
+    volumes:
+      - vaults3-data:/data
+      - vaults3-meta:/metadata
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 1G
+    restart: unless-stopped
+
+volumes:
+  vaults3-data:
+  vaults3-meta:
